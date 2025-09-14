@@ -1,0 +1,54 @@
+{
+  "name": "electron-vue-test",
+  "version": "1.0.0",
+  "description": "Electron + Vue 3 桌面应用示例",
+  "main": "src/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 http://localhost:5174 http://localhost:5175 && electron .",
+    "build": "npm run build:vite",
+    "build:vite": "vite build",
+    "dist": "npm run build && electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": ["electron", "vue", "desktop", "app"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.6.2",
+    "concurrently": "^7.6.0",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^4.9.5",
+    "vite": "^4.5.3",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "ant-design-vue": "^4.0.0",
+    "axios": "^1.6.0",
+    "vue": "^3.3.0"
+  },
+  "build": {
+    "appId": "com.example.electron-vue-test",
+    "productName": "Electron Vue Test",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
